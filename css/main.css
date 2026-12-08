@@ -32,7 +32,13 @@ body { background-color: var(--bg-color); color: var(--text-main); font-family: 
     z-index: 9999; 
     transition: opacity 0.5s ease, visibility 0.5s ease; 
 }
-#preloader.hidden { opacity: 0; visibility: hidden; }
+
+/* Esta es la clase clave */
+#preloader.hidden { 
+    opacity: 0; 
+    visibility: hidden;
+    pointer-events: none; 
+}
 
 .preloader-logo { 
     font-family: var(--font-title); 
@@ -241,4 +247,307 @@ body.cart-open .whatsapp-float {
     
     .quickview-header { padding: 0.8rem 1rem; }
     .btn-close-modal { font-size: 1.8rem; }
+}
+
+/* =========================================
+   REDISEÑO PREMIUM DEL CARRITO Y CHECKOUT
+   ========================================= */
+
+/* Contenedor principal del modal */
+.cart-content, .quickview-content {
+    background: rgba(15, 15, 20, 0.85) !important;
+    backdrop-filter: blur(25px) !important;
+    border: 1px solid rgba(212, 175, 55, 0.4) !important;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(212, 175, 55, 0.05) !important;
+}
+
+/* Items del carrito */
+#cart-items > div {
+    background: linear-gradient(90deg, rgba(212, 175, 55, 0.05) 0%, rgba(0,0,0,0) 100%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border-left: 3px solid var(--gold-primary) !important;
+    padding: 1rem !important;
+    border-radius: 8px !important;
+    margin-bottom: 10px !important;
+    transition: all 0.3s ease;
+}
+#cart-items > div:hover {
+    border-color: rgba(212, 175, 55, 0.4) !important;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.1);
+}
+
+/* Tarjetas de Método de Entrega */
+.shipping-method-card {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid #333;
+    border-radius: 10px;
+    padding: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+.shipping-method-card input[type="radio"] {
+    display: none;
+}
+.shipping-method-card .card-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+}
+.shipping-method-card.active {
+    border-color: var(--gold-primary);
+    background: rgba(212, 175, 55, 0.1);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+}
+.shipping-method-card.active::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--gold-primary);
+}
+
+/* Barra de progreso (Steps) */
+.checkout-steps {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    position: relative;
+    padding: 0 10px;
+}
+.checkout-steps::before {
+    content: '';
+    position: absolute;
+    top: 15px; left: 20px; right: 20px;
+    height: 2px;
+    background: #333;
+    z-index: 1;
+}
+.step {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+.step-circle {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: #111;
+    border: 2px solid #444;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #888;
+    transition: all 0.3s;
+}
+.step.active .step-circle {
+    border-color: var(--gold-primary);
+    background: var(--gold-primary);
+    color: #000;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+}
+.step.completed .step-circle {
+    border-color: #25d366;
+    background: #25d366;
+    color: #000;
+}
+.step-text {
+    font-size: 0.75rem;
+    color: #888;
+    font-family: var(--font-title);
+}
+.step.active .step-text { color: var(--gold-primary); }
+
+/* Inputs del formulario */
+.form-control-premium {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid #333;
+    color: #fff;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-family: var(--font-body);
+    transition: all 0.3s;
+    margin-bottom: 10px;
+}
+.form-control-premium:focus {
+    outline: none;
+    border-color: var(--gold-primary);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+}
+
+/* Botones de Navegación del Checkout */
+.checkout-nav {
+    display: flex;
+    gap: 10px;
+    margin-top: 1.5rem;
+}
+.btn-secondary {
+    background: transparent;
+    border: 1px solid #555;
+    color: #ccc;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    flex: 1;
+    font-family: var(--font-title);
+    font-size: 0.9rem;
+}
+.btn-secondary:hover {
+    border-color: #fff;
+    color: #fff;
+}
+
+/* Animación de subida de precio */
+@keyframes highlightPrice {
+    0% { transform: scale(1); color: var(--gold-primary); }
+    50% { transform: scale(1.1); color: #fff; text-shadow: 0 0 10px var(--gold-primary); }
+    100% { transform: scale(1); color: var(--gold-primary); }
+}
+.price-updated {
+    animation: highlightPrice 0.5s ease;
+    display: inline-block;
+}
+/* Scrollbar personalizada para el carrito */
+.cart-content > div::-webkit-scrollbar {
+    width: 6px;
+}
+.cart-content > div::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+}
+.cart-content > div::-webkit-scrollbar-thumb {
+    background: rgba(212, 175, 55, 0.4);
+    border-radius: 10px;
+}
+.cart-content > div::-webkit-scrollbar-thumb:hover {
+    background: var(--gold-primary);
+}
+
+/* =========================================
+   TESTIMONIOS Y TIKTOK
+   ========================================= */
+.testimonials-section, .tiktok-section {
+    padding: 5rem 4rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 3rem;
+    margin-top: -2rem;
+    font-size: 1.1rem;
+}
+
+/* Tarjetas de Testimonios */
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.testimonial-card {
+    background: var(--bg-card);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: all 0.3s ease;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold-primary);
+    box-shadow: 0 10px 30px rgba(212, 175, 55, 0.1);
+}
+
+.stars {
+    color: var(--gold-primary);
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.testimonial-text {
+    font-style: italic;
+    color: var(--text-main);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.author-avatar {
+    width: 45px;
+    height: 45px;
+    background: rgba(212, 175, 55, 0.1);
+    border: 1px solid var(--gold-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-primary);
+    font-size: 1.2rem;
+}
+
+.testimonial-author h4 {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #fff;
+}
+
+.testimonial-author span {
+    font-size: 0.8rem;
+    color: #888;
+}
+
+/* Galería de TikTok */
+.tiktok-grid {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+/* El contenedor con relación de aspecto vertical (estilo celular) */
+.tiktok-embed {
+    width: 100%;
+    max-width: 320px;
+    aspect-ratio: 9 / 16; /* Fuerza la proporción vertical */
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    background: #000;
+}
+
+.tiktok-embed:hover {
+    border-color: var(--gold-primary);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(212, 175, 55, 0.2);
+}
+
+/* El iframe ocupa todo el espacio del contenedor */
+.tiktok-embed iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .tiktok-grid { gap: 1.5rem; }
+    .tiktok-embed { max-width: 280px; }
 }

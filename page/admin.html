@@ -8,7 +8,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="../css/main.css">
     <style>
-        /* ... TUS ESTILOS SE MANTIENEN IGUAL ... */
         .admin-container { max-width: 1200px; margin: 80px auto 50px; padding: 2rem; background: var(--bg-card); border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 16px; position: relative; }
         .admin-title { font-family: var(--font-title); color: var(--gold-primary); text-align: center; margin-bottom: 0.5rem; }
         .admin-subtitle { text-align: center; color: var(--text-muted); margin-bottom: 2rem; font-size: 0.9rem; }
@@ -16,7 +15,6 @@
         @media (max-width: 768px) { .admin-grid { grid-template-columns: 1fr; } }
         .admin-form-group { margin-bottom: 1.2rem; }
         .admin-form-group label { display: block; margin-bottom: 0.5rem; color: var(--text-main); font-size: 0.9rem; font-weight: 600; }
-        .admin-form-group small { color: #888; display: block; margin-bottom: 5px; font-size: 0.8rem; }
         .admin-input { width: 100%; padding: 0.8rem; background: #111; border: 1px solid #333; color: white; border-radius: 8px; font-family: var(--font-body); transition: 0.3s; }
         .admin-input:focus { outline: none; border-color: var(--gold-primary); box-shadow: 0 0 10px rgba(212, 175, 55, 0.2); }
         textarea.admin-input { resize: vertical; min-height: 80px; }
@@ -48,6 +46,7 @@
     <div class="bg-grid"></div>
     <div class="glow-orb orb-gold"></div>
 
+    <!-- LOGIN -->
     <div id="login-section" class="login-box">
         <div class="login-icon"><i class="fa-solid fa-user-gear"></i></div>
         <h2 class="admin-title">SELLO 100</h2>
@@ -56,14 +55,13 @@
             <input type="password" id="admin-pass" class="admin-input" placeholder="Contraseña de acceso" style="text-align: center;">
         </div>
         <button class="btn-gold btn-full" onclick="login()">Ingresar al Panel</button>
-        <p id="login-error" style="color: #ff4444; margin-top: 1rem; display: none; font-size: 0.9rem;">Contraseña incorrecta. Intenta de nuevo.</p>
+        <p id="login-error" style="color: #ff4444; margin-top: 1rem; display: none; font-size: 0.9rem;">Contraseña incorrecta.</p>
         <div style="margin-top: 2rem; border-top: 1px solid #333; padding-top: 1rem;">
-            <a href="../index.html" class="btn-volver" style="justify-content: center; width: 100%;">
-                <i class="fa-solid fa-arrow-left"></i> Volver a la Tienda
-            </a>
+            <a href="../index.html" class="btn-volver" style="justify-content: center; width: 100%;"><i class="fa-solid fa-arrow-left"></i> Volver a la Tienda</a>
         </div>
     </div>
 
+    <!-- PANEL -->
     <div id="admin-panel" class="admin-container" style="display: none;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 1px solid #333; padding-bottom: 1rem;">
             <a href="../index.html" class="btn-volver"><i class="fa-solid fa-store"></i> Ver Tienda</a>
@@ -74,6 +72,7 @@
         <p class="admin-subtitle">Hola Derian, desde aquí puedes añadir, editar o eliminar tus productos.</p>
 
         <div class="admin-grid">
+            <!-- FORMULARIO -->
             <div style="background: rgba(0,0,0,0.3); padding: 1.5rem; border-radius: 12px; border: 1px solid #222;">
                 <h3 style="color: white; margin-bottom: 1rem; font-family: var(--font-title); font-size: 1.1rem;" id="form-title">
                     <i class="fa-solid fa-plus-circle" style="color: var(--gold-primary);"></i> Añadir Nuevo Producto
@@ -90,7 +89,7 @@
                 </div>
                 <div class="admin-form-group">
                     <label>Descripción (Opcional)</label>
-                    <textarea id="prod-descripcion" class="admin-input" placeholder="Ej: Tela de algodón premium, ajuste oversize..."></textarea>
+                    <textarea id="prod-descripcion" class="admin-input" placeholder="Ej: Tela de algodón premium..."></textarea>
                 </div>
                 
                 <div class="admin-form-group">
@@ -137,7 +136,7 @@
                     <input type="text" id="prod-colores-extra" class="admin-input" placeholder="Verde, Azul Jean...">
                 </div>
                 
-                <button class="btn-gold btn-full" style="margin-top: 1rem; background: var(--gold-primary); color: #000;" onclick="guardarProducto()" id="btn-guardar">
+                <button class="btn-gold btn-full" style="margin-top: 1rem;" onclick="guardarProducto()" id="btn-guardar">
                     <i class="fa-solid fa-floppy-disk"></i> Guardar Producto
                 </button>
                 <button class="btn-gold btn-full" style="margin-top: 0.5rem; background: transparent; color: #888; border: 1px solid #444; display: none;" onclick="cancelarEdicion()" id="btn-cancelar">
@@ -145,11 +144,12 @@
                 </button>
             </div>
 
+            <!-- TABLA -->
             <div class="table-container">
                 <h3 style="color: white; margin-bottom: 1rem; font-family: var(--font-title); font-size: 1.1rem;">
                     <i class="fa-solid fa-list" style="color: var(--gold-primary);"></i> Productos en Tienda
                 </h3>
-                <div id="loader" class="loader"><i class="fa-solid fa-spinner"></i><p>Cargando productos...</p></div>
+                <div id="loader" class="loader"><i class="fa-solid fa-spinner"></i><p>Cargando...</p></div>
                 <table class="admin-table">
                     <thead><tr><th>Imagen</th><th>Nombre</th><th>Precio</th><th>Acciones</th></tr></thead>
                     <tbody id="tbody-productos"></tbody>
@@ -160,7 +160,7 @@
 
     <script>
         const GOOGLE_SHEETS_API = 'https://script.google.com/macros/s/AKfycbyAyFb8r7kqhfY8aLRfhk5vudQHRNrQAxhzgB7TynjUtLZcdcGPSzuBg82aTd-a799F/exec';
-        const IMGBB_API_KEY = 'd885018b58fe9232ff84c3cf4ba9ee76'; // ⚠️ PEGA TU API KEY AQUÍ
+        const IMGBB_API_KEY = 'd885018b58fe9232ff84c3cf4ba9ee76';
         const ADMIN_PASSWORD = 'sello100admin';
 
         function setSessionCookie() {
@@ -196,77 +196,87 @@
             cargarProductos();
         }
 
+        // Cargar productos para la tabla del admin
         function cargarProductos() {
             document.getElementById('loader').style.display = 'block';
-            const callbackName = 'adminCallback_' + Date.now();
+            const callbackName = 'jsonpAdmin_' + Date.now();
+            const script = document.createElement('script');
+
             window[callbackName] = (data) => {
                 const tbody = document.getElementById('tbody-productos');
                 tbody.innerHTML = '';
-                if (data.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#888;">No hay productos aún.</td></tr>';
-                } else {
-                    data.forEach(prod => {
-                        const primeraImagen = prod.imagen ? prod.imagen.split(';')[0] : '';
-                        tbody.innerHTML += `
-                            <tr id="fila-${prod.id}">
-                                <td><img src="${primeraImagen}" class="admin-img-preview" alt="img" onerror="this.src='https://via.placeholder.com/50'"></td>
-                                <td>${prod.nombre}</td>
-                                <td style="color: var(--gold-primary); font-weight: bold;">$${Number(prod.precio).toFixed(2)}</td>
-                                <td>
-                                    <button class="btn-accion btn-editar" onclick='prepararEdicion(${JSON.stringify(prod)})' title="Editar"><i class="fa-solid fa-pen"></i></button>
-                                    <button class="btn-accion btn-eliminar" onclick="eliminarProducto(${prod.id})" title="Eliminar"><i class="fa-solid fa-trash"></i></button>
-                                </td>
-                            </tr>`;
-                    });
-                }
+                const lista = Array.isArray(data) ? data : [];
+                
+                lista.forEach((p, idx) => {
+                    const prodId = Number(p.id) || (idx + 1);
+                    const img = p.imagen ? String(p.imagen).split(';')[0] : '';
+                    
+                    tbody.innerHTML += `
+                        <tr>
+                            <td><img src="${img}" class="admin-img-preview" onerror="this.src='https://via.placeholder.com/45'"></td>
+                            <td>${p.nombre || 'Sin nombre'}</td>
+                            <td>$${Number(p.precio || 0).toFixed(2)}</td>
+                            <td>
+                                <button class="btn-accion btn-editar" onclick='prepararEdicion(${JSON.stringify(p).replace(/'/g, "&#39;")})'><i class="fa-solid fa-pen"></i></button>
+                                <button class="btn-accion btn-eliminar" onclick="eliminarProducto(${prodId})"><i class="fa-solid fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    `;
+                });
                 document.getElementById('loader').style.display = 'none';
-                document.body.removeChild(script);
+                if (script.parentNode) script.parentNode.removeChild(script);
                 delete window[callbackName];
             };
-            const script = document.createElement('script');
+
             script.src = `${GOOGLE_SHEETS_API}?callback=${callbackName}`;
-            script.onerror = () => { document.getElementById('loader').style.display = 'none'; alert("Error de conexión con Google Sheets."); };
             document.body.appendChild(script);
         }
 
         function prepararEdicion(prod) {
-            document.getElementById('form-title').innerHTML = '<i class="fa-solid fa-pen-to-square" style="color: var(--gold-primary);"></i> Editando Producto';
+            document.getElementById('form-title').innerHTML = '<i class="fa-solid fa-pen-to-square" style="color: var(--gold-primary);"></i> Editar Producto';
             document.getElementById('prod-id').value = prod.id;
             document.getElementById('prod-nombre').value = prod.nombre;
             document.getElementById('prod-precio').value = prod.precio;
-            document.getElementById('prod-descripcion').value = prod.descripcion || ''; // <-- CARGAR DESCRIPCIÓN
+            document.getElementById('prod-descripcion').value = prod.descripcion || '';
             
-            const imagenes = prod.imagen ? prod.imagen.split(';') : [];
-            document.getElementById('prod-imagen-url').value = imagenes[0] || '';
-            document.getElementById('prod-imagen-url2').value = imagenes[1] || '';
-            document.getElementById('prod-imagen-url3').value = imagenes[2] || '';
+            // Cargar URL de imagen existente
+            document.getElementById('prod-imagen-url').value = prod.imagen || '';
+            document.getElementById('prod-imagen-url2').value = prod.imagen2 || '';
+            document.getElementById('prod-imagen-url3').value = prod.imagen3 || '';
+            
+            // Limpiar los inputs de archivo para que no se suba una nueva si no se desea
             document.getElementById('prod-imagen-file').value = '';
             document.getElementById('prod-imagen-file2').value = '';
             document.getElementById('prod-imagen-file3').value = '';
-            
-            document.querySelectorAll('input[type="checkbox"]').forEach(chk => chk.checked = false);
-            document.getElementById('prod-colores-extra').value = '';
 
-            if (prod.tallas) {
-                const tallasArray = prod.tallas.toString().toUpperCase().split(',').map(t => t.trim());
-                document.querySelectorAll('#group-tallas input[type="checkbox"]').forEach(chk => {
-                    if (tallasArray.includes(chk.value.toUpperCase())) chk.checked = true;
+            // Marcar tallas
+            document.querySelectorAll('#group-tallas input').forEach(chk => chk.checked = false);
+            if(prod.tallas) {
+                prod.tallas.split(',').forEach(t => {
+                    const chk = document.getElementById('talla-' + t.trim());
+                    if(chk) chk.checked = true;
                 });
             }
-            if (prod.color) {
-                const coloresArray = prod.color.toString().split(',').map(c => c.trim());
-                const coloresPredeterminados = ['Negro', 'Blanco', 'Gris', 'Rojo', 'Azul', 'Beige'];
-                const extras = [];
-                coloresArray.forEach(color => {
-                    const esPredeterminado = coloresPredeterminados.find(p => p.toLowerCase() === color.toLowerCase());
-                    if (esPredeterminado) { document.getElementById('color-' + esPredeterminado.toLowerCase()).checked = true; } 
-                    else { extras.push(color); }
+
+            // Marcar colores
+            document.querySelectorAll('#group-colores input').forEach(chk => chk.checked = false);
+            document.getElementById('prod-colores-extra').value = '';
+            if(prod.color) {
+                const colores = prod.color.split(',');
+                colores.forEach(c => {
+                    const chk = document.getElementById('color-' + c.trim().toLowerCase());
+                    if(chk) {
+                        chk.checked = true;
+                    } else {
+                        const extra = document.getElementById('prod-colores-extra');
+                        extra.value = extra.value ? extra.value + ', ' + c.trim() : c.trim();
+                    }
                 });
-                document.getElementById('prod-colores-extra').value = extras.join(', ');
             }
+
             document.getElementById('btn-guardar').innerHTML = '<i class="fa-solid fa-check"></i> Actualizar Producto';
             document.getElementById('btn-cancelar').style.display = 'block';
-            document.getElementById('form-title').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function cancelarEdicion() {
@@ -274,7 +284,7 @@
             document.getElementById('prod-id').value = '';
             document.getElementById('prod-nombre').value = '';
             document.getElementById('prod-precio').value = '';
-            document.getElementById('prod-descripcion').value = ''; // <-- LIMPIAR DESCRIPCIÓN
+            document.getElementById('prod-descripcion').value = '';
             document.getElementById('prod-imagen-url').value = '';
             document.getElementById('prod-imagen-url2').value = '';
             document.getElementById('prod-imagen-url3').value = '';
@@ -291,13 +301,13 @@
             const id = document.getElementById('prod-id').value;
             const nombre = document.getElementById('prod-nombre').value.trim();
             const precio = parseFloat(document.getElementById('prod-precio').value);
-            const descripcion = document.getElementById('prod-descripcion').value.trim(); // <-- OBTENER DESCRIPCIÓN
+            const descripcion = document.getElementById('prod-descripcion').value.trim();
             const file1 = document.getElementById('prod-imagen-file').files[0];
             const file2 = document.getElementById('prod-imagen-file2').files[0];
             const file3 = document.getElementById('prod-imagen-file3').files[0];
-            const url1Actual = document.getElementById('prod-imagen-url').value;
-            const url2Actual = document.getElementById('prod-imagen-url2').value;
-            const url3Actual = document.getElementById('prod-imagen-url3').value;
+            let url1 = document.getElementById('prod-imagen-url').value;
+            let url2 = document.getElementById('prod-imagen-url2').value;
+            let url3 = document.getElementById('prod-imagen-url3').value;
             const btn = document.getElementById('btn-guardar');
 
             if (!nombre || !precio) return alert("Completa nombre y precio.");
@@ -314,10 +324,6 @@
             btn.disabled = true;
 
             try {
-                let url1 = url1Actual;
-                let url2 = url2Actual;
-                let url3 = url3Actual;
-
                 async function subirFoto(file) {
                     if (!file) return null;
                     const comp = await comprimirImagen(file, 800, 0.7);
@@ -334,7 +340,6 @@
 
                 if (!url1) throw new Error('La imagen principal es obligatoria.');
 
-                // ENVIAR DESCRIPCIÓN AL APPS SCRIPT
                 const dataToSend = { 
                     id: id || null, 
                     nombre, 
@@ -400,24 +405,6 @@
                 };
                 reader.onerror = () => reject(new Error("Error al cargar archivo"));
             });
-        }
-
-        function eliminarProducto(id) {
-            if (confirm("⚠️ ¿Seguro que deseas eliminar este producto?\n\nEsta acción no se puede deshacer.")) {
-                const dataToSend = { action: "delete", id: id };
-                if (!document.getElementById('hidden_iframe')) {
-                    const iframe = document.createElement('iframe');
-                    iframe.name = 'hidden_iframe'; iframe.id = 'hidden_iframe'; iframe.style.display = 'none';
-                    document.body.appendChild(iframe);
-                }
-                const form = document.createElement('form');
-                form.method = 'POST'; form.action = GOOGLE_SHEETS_API; form.target = 'hidden_iframe';
-                const input = document.createElement('input');
-                input.type = 'hidden'; input.name = 'data'; input.value = JSON.stringify(dataToSend);
-                form.appendChild(input); document.body.appendChild(form); form.submit(); document.body.removeChild(form);
-                alert("Producto eliminado. Actualizando...");
-                setTimeout(cargarProductos, 2000);
-            }
         }
     </script>
 </body>
